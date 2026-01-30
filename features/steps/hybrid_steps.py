@@ -3,7 +3,7 @@ import requests
 import random
 import string
 from pytest import raises
-import time
+from pages.login_page import LoginPage
 
 
 @given('the API endpoint is "{api_url}"')
@@ -30,8 +30,14 @@ def step_impl(context):
 def step_impl(context):
     context.driver.get("https://www.demoblaze.com/index.html")
 
-@when('I log in with the new credentials on the web')
+@when('I log in with the new credentials')
 def step_impl(context):
-    
-    time.sleep(1)
+    context.login_page = LoginPage(context.driver)
+    context.login_page.login_user(context.username, context.password)
 
+@then('I should see "Welcome {name_part}" in the navigation bar')
+def step_impl(context, name_part):
+    welcome_text = context.login_page.get_welcome_text()
+    expected_text = f"Welcome {context.usermame}"
+
+    assert welcome_text == expected_text, f"Esperaba {expected_text} pero vi {welcome_text}"

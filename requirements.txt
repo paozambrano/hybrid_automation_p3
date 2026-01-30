@@ -2,3 +2,4 @@ selenium
 behave
 requests
 webdriver-manager
+pytest
